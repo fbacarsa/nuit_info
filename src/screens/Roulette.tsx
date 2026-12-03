@@ -74,7 +74,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(255,107,107,0.18),transparent_70%)]" />
 
       {/* Controls */}
-      <div className="fade-up absolute left-1/2 top-[118px] w-[760px] -translate-x-1/2 text-center" onClick={(e) => e.stopPropagation()}>
+      <div className="fade-up absolute left-1/2 top-[118px] z-10 w-[760px] -translate-x-1/2 text-center" onClick={(e) => e.stopPropagation()}>
         <p className="text-[11px] tracking-[0.5em] text-coral">ROUE DU DESTIN</p>
         <h2 className="mt-3 text-[34px] font-semibold leading-tight">Pariez sur la prochaine catastrophe.</h2>
         <div className="mt-7 flex items-center justify-center gap-3">
@@ -94,7 +94,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
           <button
             onClick={spin}
             disabled={spinning || coins < stake}
-            className="ml-4 h-10 bg-coral px-7 text-[12px] font-semibold tracking-[0.3em] text-abyss shadow-[0_0_30px_rgba(255,107,107,0.5)] transition hover:shadow-[0_0_50px_rgba(255,107,107,0.8)] disabled:opacity-40"
+            className="ml-4 h-10 bg-coral px-7 z-10 text-[12px] font-semibold tracking-[0.3em] text-abyss shadow-[0_0_30px_rgba(255,107,107,0.5)] transition hover:shadow-[0_0_50px_rgba(255,107,107,0.8)] disabled:opacity-40"
           >
             {spinning ? 'EN COURS…' : 'LANCER'}
           </button>
@@ -114,7 +114,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
 
       <button
         onClick={(e) => { e.stopPropagation(); if (!spinning) onClose() }}
-        className="absolute right-12 top-[110px] text-[12px] tracking-[0.3em] text-white/50 hover:text-coral"
+        className="absolute right-12 top-[110px] z-10 text-[12px] tracking-[0.3em] text-white/50 hover:text-coral"
       >
         FERMER ×
       </button>

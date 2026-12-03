@@ -36,6 +36,7 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
 
   const select = (e: GeoEvent) => {
     setSelectedId(e.id)
+    if (!seen.has(e.id)) setCoins((c) => c + 10)
     setSeen((s) => new Set(s).add(e.id))
   }
 

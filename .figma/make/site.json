@@ -1,0 +1,10 @@
+{
+  "description": "Explore 21st-century geopolitical events on an interactive globe, filter by region and topic, and uncover archived information through a dystopian experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

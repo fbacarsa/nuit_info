@@ -66,9 +66,9 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
   }
 
   return (
-    <div className="truth-page flex h-full w-full bg-[#F0F0F0] text-black">
+    <div className="truth-page flex h-full w-full overflow-hidden bg-[#F0F0F0] text-black">
       {/* Left panel */}
-      <aside className="h-full w-[300px] shrink-0 overflow-hidden border-r border-[#808080] bg-white p-5 max-md:hidden">
+      <aside className="h-full w-[300px] shrink-0 overflow-y-auto border-r border-[#808080] bg-white p-5 max-md:hidden">
         <p className="text-[24px] leading-[1.35] text-[#0000EE] underline">
           Mode d'emploi : choisissez une catégorie, puis une page, pour consulter les documents que l'on vous a cachés.
         </p>
@@ -122,42 +122,87 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
       </aside>
 
       {/* Main */}
-      <main className="h-full min-w-0 flex-1 overflow-hidden px-10 py-6 max-md:w-full max-md:px-3 max-md:py-3">
+      <main className="h-full min-w-0 flex-1 overflow-y-auto overflow-x-hidden px-10 py-4 max-md:w-full max-md:px-3 max-md:py-3">
         <div className="text-center">
           <h1>
-            <a href="#" onClick={(e) => { e.preventDefault(); setCat(null); setPage(null); setUnavailablePage(null); setSearch(''); setQuery('') }} className="text-[44px] text-[#0000EE] underline">
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault()
+                setCat(null)
+                setPage(null)
+                setUnavailablePage(null)
+                setSearch('')
+                setQuery('')
+              }}
+              className="text-[40px] leading-tight text-[#0000EE] underline"
+            >
               La vérité
             </a>
           </h1>
-          <div className="text-[12px] italic">l'archive que personne n'a voulu garder — mise à jour : il y a 9 125 jours</div>
+          <div className="text-[12px] italic">
+            l'archive que personne n'a voulu garder — mise à jour : il y a 9 125 jours
+          </div>
 
           <form
-            className="mt-4 flex items-center justify-center gap-2"
-            onSubmit={(e) => { e.preventDefault(); setSearch(query); setPage(null); setCat(null); setUnavailablePage(null) }}
+            className="mt-3 flex items-center justify-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              setSearch(query)
+              setPage(null)
+              setCat(null)
+              setUnavailablePage(null)
+            }}
           >
-            <input value={query} onChange={(e) => setQuery(e.target.value)} className={`${inset} h-[24px] w-[340px] px-1`} />
-            <button type="submit" className={`${btn} glitch-btn`}>Rechercher</button>
-            <button type="button" onClick={() => openUnavailablePage('Options de recherche')} className="text-[12px] text-[#0000EE] underline">Options</button>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className={`${inset} h-[24px] w-[340px] max-w-full px-1`}
+            />
+            <button type="submit" className={`${btn} glitch-btn`}>
+              Rechercher
+            </button>
+            <button
+              type="button"
+              onClick={() => openUnavailablePage('Options de recherche')}
+              className="text-[12px] text-[#0000EE] underline"
+            >
+              Options
+            </button>
           </form>
-          <div className="mt-2 text-[12px]">
+          <div className="mt-1.5 text-[12px]">
             {['Annuaire', 'Actualités', 'Documents', 'Fuites', 'Témoins', 'Plus...'].map((l, i) => (
               <span key={l}>
                 {i > 0 && ' · '}
-                <button type="button" onClick={() => openUnavailablePage(l)} className="text-[#0000EE] underline">{l}</button>
+                <button
+                  type="button"
+                  onClick={() => openUnavailablePage(l)}
+                  className="text-[#0000EE] underline"
+                >
+                  {l}
+                </button>
               </span>
             ))}
           </div>
         </div>
 
-        <hr className="my-4 border-[#808080]" />
+        <hr className="my-3 border-[#808080]" />
 
         {unavailablePage ? (
-          <section className="mx-auto flex min-h-[min(42rem,65vh)] max-w-[760px] flex-col items-center justify-center px-4 text-center">
+          <section className="mx-auto flex min-h-[220px] max-w-[760px] flex-col items-center justify-center px-4 py-4 text-center">
             <p className="text-[12px] text-[#808080]">ERREUR 404 — ARCHIVE INDISPONIBLE</p>
-            <h2 className="mt-3 text-[30px] font-bold">{unavailablePage}</h2>
-            <p className="mt-5 text-[18px]">Cette page n’a pas encore été créée ou a été supprimée par Godël Simmons Basilisk.</p>
-            <p className="mt-2 text-[14px] text-[#666]">Le document que vous recherchez n’est pas encore présent dans les archives.</p>
-            <button type="button" onClick={() => setUnavailablePage(null)} className={`${btn} mt-8 px-4 py-2`}>
+            <h2 className="mt-2 text-[28px] font-bold">{unavailablePage}</h2>
+            <p className="mt-3 text-[16px]">
+              Cette page n’a pas encore été créée ou a été supprimée par Godël Simmons Basilisk.
+            </p>
+            <p className="mt-1.5 text-[13px] text-[#666]">
+              Le document que vous recherchez n’est pas encore présent dans les archives.
+            </p>
+            <button
+              type="button"
+              onClick={() => setUnavailablePage(null)}
+              className={`${btn} mt-5 px-4 py-1.5`}
+            >
               Retour à l’archive
             </button>
           </section>
@@ -239,7 +284,7 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
           </div>
         )}
 
-        <hr className="my-5 border-[#808080]" />
+        <hr className="my-3 border-[#808080]" />
         <div className="text-center text-[12px]">
           {['Adhérer', 'Signer contre Basilisk', 'Déverrouiller Basilisk', 'Nous contacter', 'Faire un don'].map((l, i) => (
             <span key={l}>

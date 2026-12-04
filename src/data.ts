@@ -16,6 +16,12 @@ export type GeoEvent = {
   impact: string
 }
 
+export type User = 
+{
+  id : string
+  password : string
+}
+
 export const CATEGORIES: Category[] = ['Santé', 'Technologie', 'Économie', 'Politique', 'Environnement', 'Sécurité']
 export const IMPORTANCES: Importance[] = ['Mondiale', 'Internationale', 'Nationale', 'En dessous de nationale']
 export const ZONES: { continent: GeoEvent['continent']; countries: string[] }[] = [
@@ -150,5 +156,12 @@ export const EVENTS: Record<number, GeoEvent[]> = {
     },
   ],
 }
+
+export const CONNEXIONS: User[] =
+[ 
+  {id:"1234",password:"caca"},
+  {id:"joe",password:"non"}
+]
+
 
 export const YEARS = Object.keys(EVENTS).map(Number).sort((a, b) => a - b)

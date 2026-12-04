@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { IndexScreen } from './screens/IndexScreen'
+import { AudioManager } from './components/AudioManager'
 import { GlobeScreen } from './screens/GlobeScreen'
 import { LoginScreen } from './screens/LoginScreen'
 import { TruthScreen } from './screens/TruthScreen'
@@ -35,6 +36,7 @@ export default function App() {
           onLogin={() => setScreen('login')}
         />
       )}
+      <AudioManager screen={screen} />
       {screen === 'login' && <LoginScreen onBack={() => setScreen('globe')} onLogin={() => setScreen('truth')} />}
       {screen === 'truth' && <TruthScreen onLogout={() => setScreen('index')} />}
     </div>

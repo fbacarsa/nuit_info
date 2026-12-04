@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { playRouletteCue } from '../components/AudioManager'
 import { CoinIcon } from '../components/CoinIcon'
 import { SEGMENTS, pt, segPath,STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
 
@@ -15,6 +16,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
     if (spinning || coins < stake) return
     setResult(null)
     setSpinning(true)
+    playRouletteCue('spin')
     setCoins((c) => c - stake)
     const jackpotIdx = SEGMENTS.findIndex((s) => s.jackpot)
     let target = Math.floor(Math.random() * N)
@@ -27,6 +29,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
     timer.current = window.setTimeout(() => {
       const seg = SEGMENTS[target]
       const win = seg.jackpot ? 10000 : Math.round(stake * seg.mult)
+      playRouletteCue(win >= stake ? 'win' : 'loss')
       setCoins((c) => c + win)
       setResult({ seg, delta: win - stake })
       setSpinning(false)

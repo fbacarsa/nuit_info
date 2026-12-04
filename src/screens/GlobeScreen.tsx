@@ -1,12 +1,17 @@
 import { useMemo, useState } from 'react'
 import { EVENTS, YEARS, type GeoEvent } from '../data'
 import type { Filters } from '../App'
+import { CoinIcon } from '../components/CoinIcon'
+import { InteractiveGlobe } from '../components/InteractiveGlobe'
 import { Stars } from './IndexScreen'
 import { EyeMark } from './LoginScreen'
 import { FiltersModal } from './FiltersModal'
 import { Roulette } from './Roulette'
 
 type Props = {
+  intro: boolean
+  arriving: boolean
+  onArrivalEnd: () => void
   overlay: 'filters' | 'roulette' | null
   setOverlay: (o: 'filters' | 'roulette' | null) => void
   coins: number
@@ -16,10 +21,18 @@ type Props = {
   onLogin: () => void
 }
 
-// Globe geometry inside the 1440×900 artboard
-const G = { size: 660, left: 300, top: 160 }
-
-export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, setFilters, onLogin }: Props) {
+export function GlobeScreen({
+  intro,
+  arriving,
+  onArrivalEnd,
+  overlay,
+  setOverlay,
+  coins,
+  setCoins,
+  filters,
+  setFilters,
+  onLogin,
+}: Props) {
   const [yearIdx, setYearIdx] = useState(YEARS.indexOf(2006))
   const year = YEARS[yearIdx]
   const events = useMemo(
@@ -40,15 +53,35 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
   }
 
   const dimmed = overlay !== null
+  const uiHidden = intro || arriving
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-abyss font-grotesk text-white" onClick={() => setSelectedId(null)}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_44%_55%,#0D1B2A_0%,transparent_55%)]" />
+    <div className="relative h-full w-full overflow-hidden bg-[#04060d] font-grotesk text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_44%_55%,rgba(13,27,42,0.7)_0%,transparent_55%)]" />
       <Stars />
 
-      <div className={`absolute inset-0 transition duration-500 ${dimmed ? 'scale-[0.99] blur-[2px]' : ''}`}>
+      <InteractiveGlobe
+        width={680}
+        height={680}
+        events={events}
+        onSelectEvent={select}
+        onClearSelection={() => setSelectedId(null)}
+        showEventMarkers={!intro && !arriving}
+        interactive={!arriving && overlay === null}
+        controlsEnabled={overlay === null}
+        arriving={arriving}
+        onArrivalEnd={onArrivalEnd}
+        className={`globe-stage${intro ? ' globe-stage--intro' : ''}${arriving ? ' globe-stage--arriving' : ''}`}
+      />
+
+      <div
+        aria-hidden={uiHidden}
+        className={`pointer-events-none absolute inset-0 z-10 transition duration-500 ${uiHidden ? 'invisible opacity-0' : ''} ${
+          dimmed ? 'scale-[0.99] blur-[2px]' : ''
+        }`}
+      >
         {/* Top bar */}
-        <header className="absolute left-12 right-12 top-9 flex h-12 items-center justify-between">
+        <header className="pointer-events-auto absolute left-12 right-12 top-9 flex h-12 items-center justify-between">
           <button
             onClick={(e) => { e.stopPropagation(); setOverlay('filters') }}
             className="flex h-10 items-center gap-3 border border-white/60 px-5 text-[12px] tracking-[0.35em] transition hover:border-coral hover:text-coral"
@@ -88,75 +121,28 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
             </button>
           </div>
 
-          <button
-            onClick={(e) => { e.stopPropagation(); setOverlay('roulette') }}
-            className="group flex items-center gap-4"
-            title="Parier des pièces"
-          >
-            <div className="text-right">
-              <div className="text-[10px] tracking-[0.3em] text-white/45">PIÈCES</div>
-              <div className="text-[15px] font-medium tabular-nums">{coins.toLocaleString('fr-FR')}</div>
-            </div>
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-coral bg-coral/10 text-[17px] font-semibold text-coral shadow-[0_0_24px_rgba(255,107,107,0.55),inset_0_0_12px_rgba(255,107,107,0.3)] transition group-hover:bg-coral group-hover:text-abyss">
-              {remaining}
-              <span className="absolute -inset-1 rounded-full border border-coral/30" />
-            </div>
-          </button>
-        </header>
-
-        {/* Globe */}
-        <div className="absolute" style={{ left: G.left, top: G.top, width: G.size, height: G.size }}>
-          <div className="absolute inset-[7%] rounded-full shadow-[0_0_80px_10px_rgba(40,100,190,0.45),0_0_200px_40px_rgba(13,27,42,0.9)]" />
-          <img src="/earth.png" alt="Globe terrestre" className="relative h-full w-full select-none" draggable={false} />
-          <div className="absolute inset-[7%] rounded-full bg-[radial-gradient(circle_at_35%_30%,transparent_45%,rgba(5,7,13,0.65)_80%)]" />
-
-          <div key={year} className="absolute inset-0">
-            {events.map((e, i) => {
-              const active = e.id === selectedId
-              return (
-                <button
-                  key={e.id}
-                  onClick={(ev) => { ev.stopPropagation(); select(e) }}
-                  className="fade-up group absolute -translate-x-1/2 -translate-y-1/2"
-                  style={{ left: `${e.x}%`, top: `${e.y}%`, animationDelay: `${i * 0.12}s` }}
-                  aria-label={e.title}
-                >
-                  <span className="ping-soft absolute inset-0 rounded-full bg-coral" />
-                  <span
-                    className={`relative block rounded-full border-2 border-white bg-coral transition-all ${
-                      active ? 'h-5 w-5 shadow-[0_0_24px_6px_rgba(255,107,107,0.8)]' : 'h-3.5 w-3.5 shadow-[0_0_14px_3px_rgba(255,107,107,0.7)]'
-                    } ${!seen.has(e.id) ? '' : 'opacity-80'}`}
-                  />
-                  <span className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-abyss/80 px-2 py-1 text-[11px] tracking-wide opacity-0 transition group-hover:opacity-100">
-                    {e.place}
-                  </span>
-                </button>
-              )
-            })}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={(e) => { e.stopPropagation(); setOverlay('roulette') }}
+              className="group flex items-center gap-3"
+              title="Parier des pièces"
+            >
+              <div className="text-right">
+                <div className="text-[10px] tracking-[0.3em] text-white/45">PIÈCES</div>
+                <div className="flex items-center justify-end gap-2 text-[15px] font-medium tabular-nums text-[#F5C451]">
+                  <CoinIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
+                  {coins.toLocaleString('fr-FR')}
+                </div>
+              </div>
+            </button>
           </div>
-        </div>
-
-        {/* Connector */}
-        {selected && (
-          <svg className="pointer-events-none absolute inset-0 h-full w-full">
-            <line
-              x1={G.left + (selected.x / 100) * G.size}
-              y1={G.top + (selected.y / 100) * G.size}
-              x2={1040}
-              y2={330}
-              stroke="#FF6B6B"
-              strokeWidth="1"
-              strokeDasharray="3 4"
-            />
-            <circle cx={1040} cy={330} r="3" fill="#FF6B6B" />
-          </svg>
-        )}
+        </header>
 
         {/* Event card */}
         <aside
           onClick={(e) => e.stopPropagation()}
-          className={`absolute left-[1040px] top-[230px] w-[340px] bg-white text-[#0A0F18] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.4)] transition duration-500 ${
-            selected ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'
+          className={`absolute left-[1080px] top-[230px] w-[340px] bg-white text-[#0A0F18] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.4)] transition duration-500 ${
+            selected ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'
           }`}
         >
           {selected && (
@@ -189,7 +175,7 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
 
         {/* Hint when nothing is selected */}
         {!selected && (
-          <div className="fade-up absolute left-[1040px] top-[300px] w-[300px] text-[13px] leading-relaxed text-white/45">
+          <div className="fade-up absolute left-[1080px] top-[300px] w-[300px] text-[13px] leading-relaxed text-white/45">
             <div className="mb-3 h-px w-10 bg-coral" />
             {events.length > 0
               ? `${events.length} événement${events.length > 1 ? 's' : ''} recensé${events.length > 1 ? 's' : ''} en ${year}. Sélectionnez un point lumineux pour ouvrir son résumé.`
@@ -208,7 +194,7 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
         {/* Login entry */}
         <button
           onClick={(e) => { e.stopPropagation(); onLogin() }}
-          className="absolute bottom-9 right-12 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white/60 transition hover:border-coral hover:text-coral hover:shadow-[0_0_20px_rgba(255,107,107,0.4)]"
+          className="pointer-events-auto absolute bottom-9 right-12 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white/60 transition hover:border-coral hover:text-coral hover:shadow-[0_0_20px_rgba(255,107,107,0.4)]"
           aria-label="Connexion"
           title="Connexion"
         >

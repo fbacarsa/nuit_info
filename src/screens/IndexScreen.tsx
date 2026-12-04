@@ -1,20 +1,7 @@
 export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-abyss font-grotesk text-white">
-      {/* ambient gradients */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,#0D1B2A_0%,transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_75%_80%,rgba(255,107,107,0.18)_0%,transparent_70%)]" />
-      <Stars />
-
-      {/* Globe emerging from bottom */}
-      <div className="fade-reveal absolute left-1/2 top-[500px] h-[1320px] w-[1320px] -translate-x-1/2">
-        <div className="absolute inset-[6%] rounded-full shadow-[0_-30px_120px_20px_rgba(30,80,160,0.55),0_-10px_260px_60px_rgba(255,107,107,0.18)]" />
-        <img src="/earth.png" alt="" className="relative h-full w-full select-none" draggable={false} />
-        {/* night shading so the planet melts into black */}
-        <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_0%,transparent_30%,rgba(5,7,13,0.55)_55%,#05070D_75%)]" />
-        <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_80%_10%,rgba(255,107,107,0.22),transparent_40%)] mix-blend-screen" />
-      </div>
-
+    <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden bg-transparent font-grotesk text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(13,27,42,0.35)_0%,transparent_70%)]" />
       {/* Top bar */}
       <header className="fade-up absolute left-12 right-12 top-10 flex items-center justify-between text-[12px] tracking-[0.3em] text-white/50">
         <span className="flex items-center gap-3">
@@ -43,7 +30,7 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
         </p>
         <button
           onClick={onDiscover}
-          className="fade-up group mt-12 border border-white/70 px-12 py-4 text-[13px] font-medium tracking-[0.4em] transition duration-300 hover:border-coral hover:text-coral hover:shadow-[0_0_30px_rgba(255,107,107,0.35),inset_0_0_20px_rgba(255,107,107,0.12)]"
+          className="fade-up pointer-events-auto group mt-12 border border-white/70 px-12 py-4 text-[13px] font-medium tracking-[0.4em] transition duration-300 hover:border-coral hover:text-coral hover:shadow-[0_0_30px_rgba(255,107,107,0.35),inset_0_0_20px_rgba(255,107,107,0.12)]"
           style={{ animationDelay: '1.4s' }}
         >
           DÉCOUVRIR

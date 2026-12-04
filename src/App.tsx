@@ -26,6 +26,7 @@ function useFitScale() {
 export default function App() {
   const scale = useFitScale()
   const [screen, setScreen] = useState<Screen>('index')
+  const [arriving, setArriving] = useState(false)
   const [coins, setCoins] = useState(1250)
   const [filters, setFilters] = useState<Filters>({
     importance: new Set(IMPORTANCES),
@@ -41,9 +42,11 @@ export default function App() {
         className="relative shrink-0 overflow-hidden"
         style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: 'center' }}
       >
-        {screen === 'index' && <IndexScreen onDiscover={() => setScreen('globe')} />}
-        {globeLike && (
+        {(screen === 'index' || globeLike) && (
           <GlobeScreen
+            intro={screen === 'index'}
+            arriving={arriving}
+            onArrivalEnd={() => setArriving(false)}
             overlay={screen === 'filters' ? 'filters' : screen === 'roulette' ? 'roulette' : null}
             setOverlay={(o) => setScreen(o ?? 'globe')}
             coins={coins}
@@ -51,6 +54,14 @@ export default function App() {
             filters={filters}
             setFilters={setFilters}
             onLogin={() => setScreen('login')}
+          />
+        )}
+        {screen === 'index' && (
+          <IndexScreen
+            onDiscover={() => {
+              setArriving(true)
+              setScreen('globe')
+            }}
           />
         )}
         {screen === 'login' && <LoginScreen onBack={() => setScreen('globe')} onLogin={() => setScreen('truth')} />}

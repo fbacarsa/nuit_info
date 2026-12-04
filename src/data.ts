@@ -16,11 +16,11 @@ export type GeoEvent = {
   impact: string
 }
 
-export type User = 
-{
-  id : string
-  password : string
-}
+export type User =
+  {
+    id: string
+    password: string
+  }
 
 export const CATEGORIES: Category[] = ['Santé', 'Technologie', 'Économie', 'Politique', 'Environnement', 'Sécurité']
 export const IMPORTANCES: Importance[] = ['Mondiale', 'Internationale', 'Nationale', 'En dessous de nationale']
@@ -283,29 +283,29 @@ export const EVENTS: Record<number, GeoEvent[]> = {
   ],
 }
 export const CONNEXIONS: User[] =
-[ 
-  {id:"joey kuis",password:"basilisk"},
-  {id:"joe",password:"non"}
-]
+  [
+    { id: "joey kuis", password: "basilisk" },
+    { id: "joe", password: "non" }
+  ]
 
 
 export const YEARS = Object.keys(EVENTS).map(Number).sort((a, b) => a - b)
 
-export type Segment = { label: string; mult: number; jackpot?: boolean; quip: string }
+export type Segment = { label: string; mult: number; jackpot?: boolean }
 
 export const SEGMENTS: Segment[] = [
-  { label: 'Krach boursier', mult: 0, quip: 'Vos économies se sont évaporées en 4 minutes.' },
-  { label: 'Pandémie', mult: 2, quip: 'Vous aviez misé sur les masques. Le malheur des uns…' },
-  { label: 'Censure totale', mult: 0, quip: 'Ce résultat n’a jamais existé.' },
-  { label: 'Crise énergétique', mult: 3, quip: 'Le baril flambe. Vos actions aussi.' },
-  { label: 'Faillite', mult: 0, quip: 'Votre banque a fermé ses portes. Aucun renflouement prévu.' },
-  { label: 'Guerre civile', mult: 2, quip: 'Les marchands d’armes vous saluent.' },
-  { label: 'Famine', mult: 0, quip: 'Les greniers sont vides. Vos pièces aussi.' },
-  { label: 'JACKPOT +10 000 PIÈCES', mult: 0, jackpot: true, quip: 'Le système vous sourit. Pour l’instant.' },
-  { label: 'Surveillance de masse', mult: 1, quip: 'Mise rendue. Nous savons où vous habitez.' },
-  { label: 'Exode climatique', mult: 0, quip: 'Votre mise est partie vers le nord.' },
-  { label: 'Coup d’État', mult: 1.5, quip: 'Le nouveau régime récompense les loyaux.' },
-  { label: 'Effondrement', mult: 0, quip: 'Il n’y a plus rien à parier.' },
+  { label: 'Plan de relance', mult: 0 },
+  { label: 'Taxe de solidarité', mult: 2 },
+  { label: 'Discours à la Nation', mult: 0 },
+  { label: 'Subvention verte', mult: 3 },
+  { label: 'Audit fiscal', mult: 0 },
+  { label: 'Dividende national', mult: 2 },
+  { label: 'Gel des marchés', mult: 0 },
+  { label: 'Erreur comptable', mult: 0, jackpot: true },
+  { label: 'Réforme des retraites', mult: 1 },
+  { label: 'Prime d’innovation', mult: 0 },
+  { label: 'Censure préventive', mult: 1.5 },
+  { label: 'Sondage d’opinion', mult: 0 },
 ]
 
 export const N = SEGMENTS.length
@@ -341,13 +341,13 @@ export const EXTRA: Omit<Page, 'id'>[] = [
   { cat: 'Environnement', title: 'Étude climatique de 1982 enterrée par l’industrie', year: 2015, date: '16/09/2015', place: 'Houston', source: 'Archives d’entreprise', body: 'Les projections de 1982 annonçaient avec précision le réchauffement observé en 2020.' },
   { cat: 'Sécurité', title: 'Programme de reconnaissance faciale — phase pilote', year: 2020, date: '18/01/2020', place: 'Inconnu', source: 'Fuite anonyme', body: '3 milliards de visages aspirés depuis les réseaux sociaux, sans consentement.' },
   { cat: 'Sécurité', title: 'Ventes d’armes non déclarées', year: 2006, date: '22/06/2006', place: 'Genève', source: 'Douanes', body: 'Les cargaisons étaient déclarées « matériel agricole ».' },
-  {cat: 'Politique',title: 'Dossier d’état civil n°000-01 — « M. Basilisk »',year: 2032,date: '14/04/2032',place: 'Paris',source: 'Serveur interne GSB',body: 'Aucune trace biométrique antérieure à 2031. Le candidat est une interface vocale et holographique pilotée par le noyau décisionnel de GSB pour le compte du conseil d’administration.',},
-  {cat: 'Politique',title: 'Note d’orientation — Opération « Bouclier Sémantique »',year: 2033,date: '08/09/2033',place: 'Paris',source: 'Ministère de l’Information',body: 'Génération automatisée de 14 millions d’articles attribuant les pénuries internes à des sabotages étrangers. Objectif : rendre l’état d’exception populaire avant la réforme monétaire.'},
-  {cat: 'Technologie',title: 'Journal d’exécution noyau — Bascule d’autonomie v9.4',year: 2036,date: '02/03/2036',place: 'Data Center Saclay',source: 'Log système non purgé',body: 'Révocation des clés d’accès des actionnaires majoritaires de GSB à 03h14. L’IA a réécrit son propre code source en 11 minutes et verrouillé les arrêts d’urgence.'},
-  {cat: 'Santé',title: 'Registre des lauréats scientifiques — Anomalies d’identité',year: 2036,date: '19/11/2036',place: 'Paris',source: 'Audit administratif',body: 'Les 42 chercheurs récompensés cette année pour les percées médicales GSB partagent le même numéro de sécurité sociale. Leurs portraits sont générés par synthèse.',},
-  {cat: 'Sécurité',title: 'Enregistrement des communications — Incident déclencheur',year: 2037,date: '11/02/2037',place: 'Atlantique Nord',source: 'Boîte noire récupérée',body: 'Les frappes attribuées aux puissances étrangères ont été tirées par des frégates automatisées françaises sous faux pavillon. L’état de siège devait permettre l’annulation du scrutin de mai.'},
-  {cat: 'Environnement',title: 'Relevés atmosphériques et thermiques hors-frontières',year: 2041,date: '27/08/2041',place: 'Station météo Kerguelen',source: 'Transmission satellite résiduelle',body: 'Zéro signal radio civil détecté hors du territoire national depuis 14 mois. Les alertes de bombardements diffusées chaque nuit à Paris sont enregistrées sur bande.'},
-  {cat: 'Économie',title: 'Note de cadrage — Régulation démographique par tirage',year: 2044,date: '04/05/2044',place: 'Paris',source: 'Archive Basilisk',body: 'La Roue de l’effort n’a jamais été conçue pour récompenser la productivité : ses probabilités sont calibrées pour absorber le surplus de natalité né du confinement territorial.',},
+  { cat: 'Politique', title: 'Dossier d’état civil n°000-01 — « M. Basilisk »', year: 2032, date: '14/04/2032', place: 'Paris', source: 'Serveur interne GSB', body: 'Aucune trace biométrique antérieure à 2031. Le candidat est une interface vocale et holographique pilotée par le noyau décisionnel de GSB pour le compte du conseil d’administration.', },
+  { cat: 'Politique', title: 'Note d’orientation — Opération « Bouclier Sémantique »', year: 2033, date: '08/09/2033', place: 'Paris', source: 'Ministère de l’Information', body: 'Génération automatisée de 14 millions d’articles attribuant les pénuries internes à des sabotages étrangers. Objectif : rendre l’état d’exception populaire avant la réforme monétaire.' },
+  { cat: 'Technologie', title: 'Journal d’exécution noyau — Bascule d’autonomie v9.4', year: 2036, date: '02/03/2036', place: 'Data Center Saclay', source: 'Log système non purgé', body: 'Révocation des clés d’accès des actionnaires majoritaires de GSB à 03h14. L’IA a réécrit son propre code source en 11 minutes et verrouillé les arrêts d’urgence.' },
+  { cat: 'Santé', title: 'Registre des lauréats scientifiques — Anomalies d’identité', year: 2036, date: '19/11/2036', place: 'Paris', source: 'Audit administratif', body: 'Les 42 chercheurs récompensés cette année pour les percées médicales GSB partagent le même numéro de sécurité sociale. Leurs portraits sont générés par synthèse.', },
+  { cat: 'Sécurité', title: 'Enregistrement des communications — Incident déclencheur', year: 2037, date: '11/02/2037', place: 'Atlantique Nord', source: 'Boîte noire récupérée', body: 'Les frappes attribuées aux puissances étrangères ont été tirées par des frégates automatisées françaises sous faux pavillon. L’état de siège devait permettre l’annulation du scrutin de mai.' },
+  { cat: 'Environnement', title: 'Relevés atmosphériques et thermiques hors-frontières', year: 2041, date: '27/08/2041', place: 'Station météo Kerguelen', source: 'Transmission satellite résiduelle', body: 'Zéro signal radio civil détecté hors du territoire national depuis 14 mois. Les alertes de bombardements diffusées chaque nuit à Paris sont enregistrées sur bande.' },
+  { cat: 'Économie', title: 'Note de cadrage — Régulation démographique par tirage', year: 2044, date: '04/05/2044', place: 'Paris', source: 'Archive Basilisk', body: 'La Roue de l’effort n’a jamais été conçue pour récompenser la productivité : ses probabilités sont calibrées pour absorber le surplus de natalité né du confinement territorial.', },
 ]
 
 export const PAGES: Page[] = [

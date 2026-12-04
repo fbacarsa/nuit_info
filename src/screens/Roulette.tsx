@@ -1,8 +1,73 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { playRouletteCue } from '../components/AudioManager'
 import { CoinIcon } from '../components/CoinIcon'
 import { DepositModal } from './DepositModal'
 import { SEGMENTS, pt, segPath, STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
+import { loadBasiliskWasm } from '../ai/basiliskWasm'
+
+type BasiliskWasmExports = Record<string, WebAssembly.ImportValue> & {
+  memory?: WebAssembly.Memory
+  getLabelPtr: () => number
+  getLabelCapacity: () => number
+  getPrevScoresPtr: () => number
+  getPrevScoresCapacity: () => number
+  getMessagePtr: () => number
+  evaluateRoulette: (labelLen: number, mult: number, prevScoresLen: number, currentScore: number, seed: number) => number
+}
+
+function getWasmExports(instance: WebAssembly.Instance): BasiliskWasmExports | null {
+  const exports = instance.exports as unknown as BasiliskWasmExports
+  if (!exports.memory || typeof exports.evaluateRoulette !== 'function') return null
+  return exports
+}
+
+export function evaluateRouletteWithD({
+  segment,
+  previousScores,
+  currentScore,
+  instance,
+}: {
+  segment: Pick<Segment, 'label' | 'mult'>
+  previousScores: number[]
+  currentScore: number
+  instance?: WebAssembly.Instance | null
+}): string {
+  const previousScore = previousScores[previousScores.length - 1] ?? currentScore
+  const scoreChange = currentScore - previousScore
+  const changeLabel = scoreChange > 0 ? `+${scoreChange}` : `${scoreChange}`
+  const fallback = `Mesure « ${segment.label} » (×${segment.mult}) : votre solde passe de ${previousScore.toLocaleString('fr-FR')} à ${currentScore.toLocaleString('fr-FR')} pièces (${changeLabel}).`
+
+  if (!instance) return fallback
+
+  const exports = getWasmExports(instance)
+  if (!exports) return fallback
+
+  try {
+    const encoder = new TextEncoder()
+    const labelBytes = encoder.encode(segment.label)
+
+    const labelPtr = exports.getLabelPtr()
+    const labelCapacity = exports.getLabelCapacity()
+    const labelLen = Math.min(labelBytes.length, labelCapacity)
+    new Uint8Array(exports.memory!.buffer, labelPtr, labelLen).set(labelBytes.slice(0, labelLen))
+
+    const scoresPtr = exports.getPrevScoresPtr()
+    const scoresCapacity = exports.getPrevScoresCapacity()
+    const scores = previousScores.slice(-scoresCapacity)
+    new Float64Array(exports.memory!.buffer, scoresPtr, scores.length).set(scores)
+
+    const seed = globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Math.floor(Math.random() * 0xffffffff)
+    const messageLen = exports.evaluateRoulette(labelLen, segment.mult, scores.length, currentScore, seed)
+
+    const messagePtr = exports.getMessagePtr()
+    const messageBytes = new Uint8Array(exports.memory!.buffer, messagePtr, messageLen)
+    const wasmMessage = new TextDecoder().decode(messageBytes)
+
+    return `${fallback}\n${wasmMessage}`
+  } catch {
+    return fallback
+  }
+}
 
 type Props = { coins: number; setCoins: (fn: (c: number) => number) => void; onClose: () => void }
 
@@ -10,9 +75,17 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const [stake, setStake] = useState(250)
-  const [result, setResult] = useState<{ seg: Segment; delta: number } | null>(null)
+  const [previousScores, setPreviousScores] = useState<number[]>([coins])
+  const [result, setResult] = useState<{ seg: Segment; delta: number; message: string } | null>(null)
   const [depositOpen, setDepositOpen] = useState(false)
   const timer = useRef<number>(0)
+  const basiliskWasm = useRef<WebAssembly.Instance | null>(null)
+
+  useEffect(() => {
+    void loadBasiliskWasm().then((instance) => {
+      basiliskWasm.current = instance
+    })
+  }, [])
 
   const spin = () => {
     if (spinning || coins < stake) return
@@ -31,9 +104,17 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
     timer.current = window.setTimeout(() => {
       const seg = SEGMENTS[target]
       const win = seg.jackpot ? 10000 : Math.round(stake * seg.mult)
+      const currentScore = coins - stake + win
+      const message = evaluateRouletteWithD({
+        segment: seg,
+        previousScores,
+        currentScore,
+        instance: basiliskWasm.current,
+      })
       playRouletteCue(win >= stake ? 'win' : 'loss')
       setCoins((c) => c + win)
-      setResult({ seg, delta: win - stake })
+      setPreviousScores((scores) => [...scores, currentScore])
+      setResult({ seg, delta: win - stake, message })
       setSpinning(false)
     }, 5600)
   }
@@ -80,7 +161,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
                 {result.seg.jackpot ? 'JACKPOT' : result.seg.label} · {result.delta >= 0 ? '+' : '−'}
                 {Math.abs(result.delta).toLocaleString('fr-FR')} pièces
               </div>
-              <div className="mt-1 text-[13px] text-white/50">{result.seg.quip}</div>
+              <div className="mt-1 text-[13px] text-white/50">{result.message}</div>
             </div>
           )}
         </div>

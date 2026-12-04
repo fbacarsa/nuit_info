@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Stars } from './IndexScreen'
+import { CONNEXIONS } from '@/data';
 
 export function LoginScreen({ onBack, onLogin }: { onBack: () => void; onLogin: () => void }) {
   const [id, setId] = useState('')
@@ -8,8 +9,18 @@ export function LoginScreen({ onBack, onLogin }: { onBack: () => void; onLogin: 
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!id || !pw) return setError(true)
-    onLogin()
+
+    // Vérifie si un utilisateur dans CONNEXIONS possède exactement cet id et ce password
+    const isValidUser = CONNEXIONS.some(
+      (user) => user.id === id.trim() && user.password === pw
+    )
+
+    if (isValidUser) {
+      setError(false)
+      onLogin() // Redirige vers la page truth (gérée par le composant parent)
+    } else {
+      setError(true) // Affiche le message d'erreur déjà prévu dans ton JSX
+    }
   }
 
   const field =

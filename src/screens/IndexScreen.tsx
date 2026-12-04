@@ -3,16 +3,25 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
     <div className="relative h-full w-full overflow-hidden bg-abyss font-grotesk text-white">
       {/* ambient gradients */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,#0D1B2A_0%,transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_75%_80%,rgba(255,107,107,0.18)_0%,transparent_70%)]" />
+      <div
+        className="absolute inset-0 transition-opacity duration-700"
+        style={{ background: 'radial-gradient(ellipse 40% 30% at 75% 80%, var(--mood-glow) 0%, transparent 70%)' }}
+      />
       <Stars />
 
       {/* Globe emerging from bottom */}
       <div className="fade-reveal absolute left-1/2 top-[500px] h-[1320px] w-[1320px] -translate-x-1/2">
-        <div className="absolute inset-[6%] rounded-full shadow-[0_-30px_120px_20px_rgba(30,80,160,0.55),0_-10px_260px_60px_rgba(255,107,107,0.18)]" />
+        <div
+          className="absolute inset-[6%] rounded-full transition-shadow duration-700"
+          style={{ boxShadow: '0 -30px 120px 20px rgb(30 80 160 / 55%), 0 -10px 260px 60px var(--mood-glow)' }}
+        />
         <img src="/earth.png" alt="" className="relative h-full w-full select-none" draggable={false} />
         {/* night shading so the planet melts into black */}
         <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_50%_0%,transparent_30%,rgba(5,7,13,0.55)_55%,#05070D_75%)]" />
-        <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_80%_10%,rgba(255,107,107,0.22),transparent_40%)] mix-blend-screen" />
+        <div
+          className="absolute inset-[6%] rounded-full mix-blend-screen transition-opacity duration-700"
+          style={{ background: 'radial-gradient(circle at 80% 10%, var(--mood-glow), transparent 40%)' }}
+        />
       </div>
 
       {/* Top bar */}

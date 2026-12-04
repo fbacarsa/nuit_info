@@ -5,6 +5,7 @@ import { GlobeScreen } from './screens/GlobeScreen'
 import { LoginScreen } from './screens/LoginScreen'
 import { TruthScreen } from './screens/TruthScreen'
 import { CATEGORIES, IMPORTANCES, ZONES } from './data'
+import { getEconomyMoodStyle } from './economyMood'
 
 export type Screen = 'index' | 'globe' | 'filters' | 'roulette' | 'login' | 'truth'
 
@@ -21,9 +22,10 @@ export default function App() {
   })
 
   const globeLike = screen === 'globe' || screen === 'filters' || screen === 'roulette'
+  const economyMood = getEconomyMoodStyle(coins)
 
   return (
-    <div className="fixed inset-0 h-dvh w-screen overflow-hidden bg-black">
+    <div className="fixed inset-0 h-dvh w-screen overflow-hidden bg-black transition-colors duration-700" style={economyMood}>
       {screen === 'index' && <IndexScreen onDiscover={() => setScreen('globe')} />}
       {globeLike && (
         <GlobeScreen

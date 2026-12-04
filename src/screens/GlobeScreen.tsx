@@ -43,7 +43,14 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-abyss font-grotesk text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_44%_55%,#0D1B2A_0%,transparent_55%)]" />
+      <div
+        className="pointer-events-none absolute inset-0 transition-colors duration-700"
+        style={{ background: 'radial-gradient(circle at 44% 55%, var(--mood-depth) 0%, transparent 55%)' }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-700"
+        style={{ background: 'radial-gradient(ellipse at 48% 58%, var(--mood-glow), transparent 62%)' }}
+      />
       <Stars />
 
       <InteractiveGlobe

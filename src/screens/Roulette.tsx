@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { playRouletteCue } from '../components/AudioManager'
 import { CoinIcon } from '../components/CoinIcon'
-import { SEGMENTS, pt, segPath,STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
+import { SEGMENTS, pt, segPath, STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
 
 type Props = { coins: number; setCoins: (fn: (c: number) => number) => void; onClose: () => void }
 
@@ -37,8 +37,11 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
   }
 
   return (
-    <div className="absolute inset-0 z-20 overflow-hidden bg-abyss/80" onClick={() => !spinning && onClose()}>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(255,107,107,0.18),transparent_70%)]" />
+    <div className="absolute inset-0 z-20 overflow-hidden bg-abyss/80 transition-colors duration-700" onClick={() => !spinning && onClose()}>
+      <div
+        className="absolute inset-0 transition-opacity duration-700"
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 100%, var(--mood-glow), transparent 70%)' }}
+      />
 
       {/* Controls */}
       <div className="fade-up absolute left-1/2 top-[118px] z-10 w-[760px] -translate-x-1/2 text-center" onClick={(e) => e.stopPropagation()}>
@@ -51,9 +54,8 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
               key={s}
               disabled={spinning}
               onClick={() => setStake(s)}
-              className={`h-10 min-w-[76px] border px-4 text-[13px] tabular-nums transition ${
-                stake === s ? 'border-coral bg-coral/15 text-coral' : 'border-white/25 text-white/70 hover:border-white/60'
-              }`}
+              className={`h-10 min-w-[76px] border px-4 text-[13px] tabular-nums transition ${stake === s ? 'border-coral bg-coral/15 text-coral' : 'border-white/25 text-white/70 hover:border-white/60'
+                }`}
             >
               {s}
             </button>
@@ -103,8 +105,8 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
           </filter>
         </defs>
 
-        <circle cx={CX} cy={CY} r={R + 26} fill="#05070D" stroke="#FF6B6B" strokeOpacity="0.35" strokeWidth="1" />
-        <circle cx={CX} cy={CY} r={R + 30} fill="none" stroke="#FF6B6B" strokeOpacity="0.4" strokeWidth="6" filter="url(#glow)" />
+        <circle cx={CX} cy={CY} r={R + 26} fill="#05070D" stroke="var(--mood-accent)" strokeOpacity="0.35" strokeWidth="1" />
+        <circle cx={CX} cy={CY} r={R + 30} fill="none" stroke="var(--mood-accent)" strokeOpacity="0.4" strokeWidth="6" filter="url(#glow)" />
 
         <g
           style={{
@@ -114,11 +116,11 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
           }}
         >
           {SEGMENTS.map((s, i) => {
-            const fill = s.jackpot ? 'url(#gold)' : i % 2 === 0 ? '#0D1B2A' : '#FF6B6B'
+            const fill = s.jackpot ? 'url(#gold)' : i % 2 === 0 ? 'var(--mood-depth)' : 'var(--mood-accent)'
             const text = s.jackpot ? '#3a2600' : i % 2 === 0 ? '#ffffff' : '#05070D'
             return (
               <g key={i}>
-                <path d={segPath(i)} fill={fill} stroke="#05070D" strokeWidth="3" />
+                <path d={segPath(i)} fill={fill} stroke="#05070D" strokeWidth="3" style={{ transition: 'fill 700ms ease' }} />
                 <g transform={`rotate(${i * STEP} ${CX} ${CY})`}>
                   <text
                     x={CX}
@@ -147,19 +149,19 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
                     </text>
                   )}
                   {/* rim studs */}
-                  <circle cx={pt(STEP / 2, R + 13)[0]} cy={pt(STEP / 2, R + 13)[1]} r="4" fill="#FF6B6B" opacity="0.8" />
+                  <circle cx={pt(STEP / 2, R + 13)[0]} cy={pt(STEP / 2, R + 13)[1]} r="4" fill="var(--mood-accent)" opacity="0.8" />
                 </g>
               </g>
             )
           })}
         </g>
 
-        <circle cx={CX} cy={CY} r="140" fill="url(#hub)" stroke="#FF6B6B" strokeOpacity="0.5" />
+        <circle cx={CX} cy={CY} r="140" fill="url(#hub)" stroke="var(--mood-accent)" strokeOpacity="0.5" />
 
         {/* Pointer */}
         <g transform={`translate(${CX} ${CY - R - 34})`}>
-          <path d="M-22 -6 L22 -6 L0 40 Z" fill="#FF6B6B" filter="url(#glow)" opacity="0.8" />
-          <path d="M-20 -6 L20 -6 L0 38 Z" fill="#FF6B6B" stroke="#fff" strokeWidth="2" />
+          <path d="M-22 -6 L22 -6 L0 40 Z" fill="var(--mood-accent)" filter="url(#glow)" opacity="0.8" />
+          <path d="M-20 -6 L20 -6 L0 38 Z" fill="var(--mood-accent)" stroke="#fff" strokeWidth="2" />
         </g>
       </svg>
 

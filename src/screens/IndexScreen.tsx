@@ -38,8 +38,7 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
           du <span className="text-coral [text-shadow:0_0_40px_rgba(255,107,107,0.5)]">21e siècle</span>
         </h1>
         <p className="fade-up mt-6 max-w-[520px] text-[16px] leading-relaxed text-white/55" style={{ animationDelay: '1.1s' }}>
-          Vingt-cinq années de crises, de ruptures et de basculements. Archivées par George Simmons Basilisk avant
-          leur effacement.
+          Quarante années de crises, de ruptures et de basculements. Découvrez l'histoire du monde grâce à George Simmons Basilisk.
         </p>
         <button
           onClick={onDiscover}

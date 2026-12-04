@@ -19,9 +19,9 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
       <header className="fade-up absolute left-12 right-12 top-10 flex items-center justify-between text-[12px] tracking-[0.3em] text-white/50">
         <span className="flex items-center gap-3">
           <span className="h-1.5 w-1.5 rounded-full bg-coral shadow-[0_0_10px_#FF6B6B]" />
-          ARCHIVE — 2000 / 2025
+          ARCHIVE — 2006 / 2046
         </span>
-        <span>SIGNAL INTERCEPTÉ · N° 0021</span>
+        <span>MUSÉE NATIONAL · BASILISK</span>
       </header>
 
       {/* Title block */}

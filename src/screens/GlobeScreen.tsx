@@ -129,19 +129,14 @@ export function GlobeScreen({ overlay, setOverlay, coins, setCoins, filters, set
                 {coins.toLocaleString('fr-FR')}
               </div>
             </div>
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-coral bg-coral/10 text-[17px] font-semibold text-coral shadow-[0_0_24px_rgba(255,107,107,0.55),inset_0_0_12px_rgba(255,107,107,0.3)] transition group-hover:bg-coral group-hover:text-abyss">
-              {remaining}
-              <span className="absolute -inset-1 rounded-full border border-coral/30" />
-            </div>
           </button>
         </header>
 
         {/* Event card */}
         <aside
           onClick={(e) => e.stopPropagation()}
-          className={`absolute left-[1040px] top-[230px] w-[340px] bg-white text-[#0A0F18] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.4)] transition duration-500 ${
-            selected ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'
-          }`}
+          className={`absolute left-[1040px] top-[230px] w-[340px] bg-white text-[#0A0F18] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.4)] transition duration-500 ${selected ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none translate-x-6 opacity-0'
+            }`}
         >
           {selected && (
             <div key={selected.id} className="fade-up">

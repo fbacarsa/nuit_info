@@ -31,7 +31,7 @@ const PAGES: Page[] = [
   ...EXTRA.map((p, i) => ({ ...p, id: `x${i}` })),
 ]
 
-const YEARS = Array.from({ length: 26 }, (_, i) => 2000 + i)
+const YEARS = Array.from({ length: 102 }, (_, i) => 1945 + i)
 
 const btn =
   'bg-[#d4d0c8] px-2 py-[1px] text-[13px] text-black border-2 border-t-white border-l-white border-b-[#404040] border-r-[#404040] active:border-t-[#404040] active:border-l-[#404040] active:border-b-white active:border-r-white'
@@ -40,9 +40,9 @@ const inset = 'border-2 border-t-[#808080] border-l-[#808080] border-b-white bor
 export function TruthScreen({ onLogout }: { onLogout: () => void }) {
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState('')
-  const [from, setFrom] = useState(2000)
-  const [to, setTo] = useState(2025)
-  const [range, setRange] = useState<[number, number]>([2000, 2025])
+  const [from, setFrom] = useState(1945)
+  const [to, setTo] = useState(2046)
+  const [range, setRange] = useState<[number, number]>([1945, 2046])
   const [cat, setCat] = useState<string | null>(null)
   const [page, setPage] = useState<Page | null>(null)
   const [unavailablePage, setUnavailablePage] = useState<string | null>(null)
@@ -95,7 +95,7 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
                   <button className={btn} onClick={() => { setRange([Math.min(from, to), Math.max(from, to)]); setPage(null) }}>OK</button>
                 </div>
                 <div className="mt-3 space-y-0.5 text-[13px]">
-                  {([['Toutes les dates', 2000, 2025], ['2000 – 2009', 2000, 2009], ['2010 – 2019', 2010, 2019], ['2020 – aujourd’hui', 2020, 2025]] as const).map(([l, a, b]) => (
+                  {([['Toutes les dates', 1945, 2046], ['1945 – 2000', 1945, 2000], ['2026 – 2046', 2026, 2046], ['2020 – aujourd’hui', 2020, 2026]] as const).map(([l, a, b]) => (
                     <label key={l} className="flex items-center gap-1.5">
                       <input type="radio" name="r" checked={range[0] === a && range[1] === b} onChange={() => { setRange([a, b]); setFrom(a); setTo(b); setPage(null) }} />
                       {l}

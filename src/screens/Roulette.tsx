@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { CoinIcon } from '../components/CoinIcon'
 
 type Segment = { label: string; mult: number; jackpot?: boolean; quip: string }
 
@@ -198,7 +199,10 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
 
       <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 text-center">
         <div className="text-[10px] tracking-[0.35em] text-white/45">SOLDE</div>
-        <div className="text-[26px] font-semibold tabular-nums">{coins.toLocaleString('fr-FR')}</div>
+        <div className="flex items-center justify-center gap-2 text-[26px] font-semibold tabular-nums text-[#F5C451]">
+          <CoinIcon className="h-7 w-7" />
+          {coins.toLocaleString('fr-FR')}
+        </div>
       </div>
     </div>
   )

@@ -11,6 +11,7 @@ export type Filters = { importance: Set<string>; category: Set<string>; country:
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('index')
+  const [arriving, setArriving] = useState(false)
   const [coins, setCoins] = useState(1250)
   const [filters, setFilters] = useState<Filters>({
     importance: new Set(IMPORTANCES),

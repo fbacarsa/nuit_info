@@ -188,7 +188,7 @@ export const EVENTS: Record<number, GeoEvent[]> = {
     {
       id: '32a', title: 'Élection de Monsieur Basilisk à la présidence de la République', place: 'Washington', continent: 'Amérique du Nord', country: 'États-Unis',
       category: 'Politique', importance: 'Mondiale', lat: 38.9072, lng: -77.0369, date: '2 novembre 2032',
-      summary: "Porté par une campagne technocratique sans précédent et le soutien des grands conglomérats biotechnologiques, Monsieur Basilisk remporte l'élection présidentielle avec une majorité historique sur la promesse d'une gouvernance rationnelle et sécurisée.",
+      summary: "Porté par une campagne technocratique sans précédent et le soutien des grands conglomérats biotechnologiques, Monsieur Basilisk remporte l'élection présidentielle avec une majorité historique sur la promesse d'une gouvernance rationnelle et sécurisée malgré sa présence presque intégralement digital (via vidéo conférence et par l'intermédiaire de représentant).",
       impact: 'Fusion inédite entre pouvoir exécutif et infrastructures technologiques de pointe.',
     },
     {
@@ -197,6 +197,13 @@ export const EVENTS: Record<number, GeoEvent[]> = {
       summary: "Une coalition militaire sud-américaine dévoile le système Condor, un arsenal automatisé combinant intercepteurs hypersoniques et satellites d'armement cinétique pilotés par intelligence artificielle, officiellement destiné à sécuriser les frontières et les ressources stratégiques.",
       impact: 'Basculer de la dissuasion militaire vers des systèmes d’armes autonomes en Amérique latine.',
     },
+    {
+      id: '32b', title: 'Normalisation des identifiants de connexions nationaux', place: 'Washington', continent: 'Amérique du Nord', country: 'États-Unis',
+      category: 'Technologie', importance: 'Nationale', lat: -15.7975, lng: -47.8919, date: '28 juin 2032',
+      summary: "en prévision d'une normalisation nationale des données d'identification, le gouvernement décide de mettre à jour ses systèmes : tout les identifiants sont sous la forme première lettre de prénom, nom",
+      impact: 'Nationalisation des identifications et meilleur gestion des systèmes internes'
+    }
+
 
   ],
   2033: [
@@ -284,7 +291,7 @@ export const EVENTS: Record<number, GeoEvent[]> = {
 }
 export const CONNEXIONS: User[] =
   [
-    { id: "joey kuis", password: "basilisk" },
+    { id: "jkuis", password: "basilisk" },
     { id: "joe", password: "non" }
   ]
 

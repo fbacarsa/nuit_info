@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { playRouletteCue } from '../components/AudioManager'
 import { CoinIcon } from '../components/CoinIcon'
+import { DepositModal } from './DepositModal'
 import { SEGMENTS, pt, segPath, STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
 
 type Props = { coins: number; setCoins: (fn: (c: number) => number) => void; onClose: () => void }
@@ -10,6 +11,7 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
   const [spinning, setSpinning] = useState(false)
   const [stake, setStake] = useState(250)
   const [result, setResult] = useState<{ seg: Segment; delta: number } | null>(null)
+  const [depositOpen, setDepositOpen] = useState(false)
   const timer = useRef<number>(0)
 
   const spin = () => {
@@ -37,7 +39,10 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
   }
 
   return (
-    <div className="absolute inset-0 z-20 overflow-hidden bg-abyss/80 transition-colors duration-700" onClick={() => !spinning && onClose()}>
+    <div
+      className={`absolute inset-0 ${depositOpen ? 'z-[60]' : 'z-20'} overflow-hidden bg-abyss/80 transition-colors duration-700`}
+      onClick={() => !spinning && onClose()}
+    >
       <div
         className="absolute inset-0 transition-opacity duration-700"
         style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 100%, var(--mood-glow), transparent 70%)' }}
@@ -165,13 +170,27 @@ export function Roulette({ coins, setCoins, onClose }: Props) {
         </g>
       </svg>
 
-      <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 text-center">
-        <div className="text-[10px] tracking-[0.35em] text-white/45">SOLDE</div>
-        <div className="flex items-center justify-center gap-2 text-[26px] font-semibold tabular-nums text-[#F5C451]">
-          <CoinIcon className="h-7 w-7" />
-          {coins.toLocaleString('fr-FR')}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center">
+        <div className="pointer-events-none">
+          <div className="text-[10px] tracking-[0.35em] text-white/45">SOLDE</div>
+          <div className="flex items-center justify-center gap-2 text-[26px] font-semibold tabular-nums text-[#F5C451]">
+            <CoinIcon className="h-7 w-7" />
+            {coins.toLocaleString('fr-FR')}
+          </div>
         </div>
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation()
+            setDepositOpen(true)
+          }}
+          className="mt-2 border border-[#F5C451]/50 px-4 py-2 text-[10px] font-medium tracking-[0.2em] text-[#F5C451] transition hover:border-[#F5C451] hover:bg-[#F5C451]/10"
+        >
+          + AJOUTER DES FONDS
+        </button>
       </div>
+
+      {depositOpen && <DepositModal coins={coins} setCoins={setCoins} onClose={() => setDepositOpen(false)} />}
     </div>
   )
 }

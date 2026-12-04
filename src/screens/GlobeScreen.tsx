@@ -49,6 +49,7 @@ export function GlobeScreen({
 
   const select = (e: GeoEvent) => {
     setSelectedId(e.id)
+    if (!seen.has(e.id)) setCoins((c) => c + 10)
     setSeen((s) => new Set(s).add(e.id))
   }
 
@@ -83,7 +84,10 @@ export function GlobeScreen({
         {/* Top bar */}
         <header className="pointer-events-auto absolute left-12 right-12 top-9 flex h-12 items-center justify-between">
           <button
-            onClick={(e) => { e.stopPropagation(); setOverlay('filters') }}
+            onClick={(e) => {
+              e.stopPropagation()
+              setOverlay('filters')
+            }}
             className="flex h-10 items-center gap-3 border border-white/60 px-5 text-[12px] tracking-[0.35em] transition hover:border-coral hover:text-coral"
           >
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -95,7 +99,10 @@ export function GlobeScreen({
           <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-8" onClick={(e) => e.stopPropagation()}>
             <button
               disabled={yearIdx === 0}
-              onClick={() => { setYearIdx((i) => i - 1); setSelectedId(null) }}
+              onClick={() => {
+                setYearIdx((i) => i - 1)
+                setSelectedId(null)
+              }}
               className="text-[22px] text-white/70 transition hover:text-coral disabled:opacity-20"
               aria-label="Année précédente"
             >
@@ -107,13 +114,19 @@ export function GlobeScreen({
               </div>
               <div className="mt-2 flex justify-center gap-1.5">
                 {YEARS.map((y, i) => (
-                  <span key={y} className={`h-[3px] rounded-full transition-all ${i === yearIdx ? 'w-5 bg-coral' : 'w-1.5 bg-white/20'}`} />
+                  <span
+                    key={y}
+                    className={`h-[3px] rounded-full transition-all ${i === yearIdx ? 'w-5 bg-coral' : 'w-1.5 bg-white/20'}`}
+                  />
                 ))}
               </div>
             </div>
             <button
               disabled={yearIdx === YEARS.length - 1}
-              onClick={() => { setYearIdx((i) => i + 1); setSelectedId(null) }}
+              onClick={() => {
+                setYearIdx((i) => i + 1)
+                setSelectedId(null)
+              }}
               className="text-[22px] text-white/70 transition hover:text-coral disabled:opacity-20"
               aria-label="Année suivante"
             >
@@ -121,21 +134,29 @@ export function GlobeScreen({
             </button>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={(e) => { e.stopPropagation(); setOverlay('roulette') }}
-              className="group flex items-center gap-3"
-              title="Parier des pièces"
-            >
-              <div className="text-right">
-                <div className="text-[10px] tracking-[0.3em] text-white/45">PIÈCES</div>
-                <div className="flex items-center justify-end gap-2 text-[15px] font-medium tabular-nums text-[#F5C451]">
-                  <CoinIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
-                  {coins.toLocaleString('fr-FR')}
-                </div>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              setOverlay('roulette')
+            }}
+            className="group flex items-center gap-4"
+            title="Parier des pièces"
+          >
+            <div className="text-right">
+              <div className="text-[10px] tracking-[0.3em] text-white/45">PIÈCES</div>
+              <div className="flex items-center justify-end gap-2 text-[15px] font-medium tabular-nums text-[#F5C451]">
+                <CoinIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
+                {coins.toLocaleString('fr-FR')}
               </div>
-            </button>
-          </div>
+            </div>
+            <div
+              className="relative flex h-12 w-12 items-center justify-center rounded-full border border-coral bg-coral/10 text-[17px] font-semibold text-coral shadow-[0_0_24px_rgba(255,107,107,0.55),inset_0_0_12px_rgba(255,107,107,0.3)] transition group-hover:bg-coral group-hover:text-abyss"
+              title={`${remaining} événement${remaining > 1 ? 's' : ''} restant${remaining > 1 ? 's' : ''} à découvrir`}
+            >
+              {remaining}
+              <span className="absolute -inset-1 rounded-full border border-coral/30" />
+            </div>
+          </button>
         </header>
 
         {/* Event card */}
@@ -151,7 +172,11 @@ export function GlobeScreen({
               <div className="p-7">
                 <div className="flex items-center justify-between text-[10px] font-medium tracking-[0.28em] text-[#0A0F18]/50">
                   <span>RÉSUMÉ {year}</span>
-                  <button onClick={() => setSelectedId(null)} className="text-[16px] text-[#0A0F18]/40 hover:text-coral" aria-label="Fermer">
+                  <button
+                    onClick={() => setSelectedId(null)}
+                    className="text-[16px] text-[#0A0F18]/40 hover:text-coral"
+                    aria-label="Fermer"
+                  >
                     ×
                   </button>
                 </div>
@@ -160,8 +185,12 @@ export function GlobeScreen({
                   {selected.place}, {selected.country} · {selected.date}
                 </p>
                 <div className="mt-4 flex gap-2">
-                  <span className="bg-coral/15 px-2.5 py-1 text-[11px] font-medium text-[#d9474a]">{selected.category}</span>
-                  <span className="border border-[#0A0F18]/15 px-2.5 py-1 text-[11px] text-[#0A0F18]/60">{selected.importance}</span>
+                  <span className="bg-coral/15 px-2.5 py-1 text-[11px] font-medium text-[#d9474a]">
+                    {selected.category}
+                  </span>
+                  <span className="border border-[#0A0F18]/15 px-2.5 py-1 text-[11px] text-[#0A0F18]/60">
+                    {selected.importance}
+                  </span>
                 </div>
                 <p className="mt-5 text-[14px] leading-relaxed text-[#0A0F18]/80">{selected.summary}</p>
                 <div className="mt-5 border-t border-[#0A0F18]/10 pt-4">
@@ -188,12 +217,17 @@ export function GlobeScreen({
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-coral shadow-[0_0_8px_#FF6B6B]" /> ÉVÉNEMENT
           </span>
-          <span>{seen.size} CONSULTÉ{seen.size > 1 ? 'S' : ''}</span>
+          <span>
+            {seen.size} CONSULTÉ{seen.size > 1 ? 'S' : ''}
+          </span>
         </div>
 
         {/* Login entry */}
         <button
-          onClick={(e) => { e.stopPropagation(); onLogin() }}
+          onClick={(e) => {
+            e.stopPropagation()
+            onLogin()
+          }}
           className="pointer-events-auto absolute bottom-9 right-12 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white/60 transition hover:border-coral hover:text-coral hover:shadow-[0_0_20px_rgba(255,107,107,0.4)]"
           aria-label="Connexion"
           title="Connexion"

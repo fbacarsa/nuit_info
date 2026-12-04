@@ -2,13 +2,15 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden bg-transparent font-grotesk text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(13,27,42,0.35)_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_75%_80%,rgba(255,107,107,0.18)_0%,transparent_70%)]" />
+
       {/* Top bar */}
       <header className="fade-up absolute left-12 right-12 top-10 flex items-center justify-between text-[12px] tracking-[0.3em] text-white/50">
         <span className="flex items-center gap-3">
           <span className="h-1.5 w-1.5 rounded-full bg-coral shadow-[0_0_10px_#FF6B6B]" />
-          ARCHIVE — 2000 / 2025
+          ARCHIVE — 2006 / 2046
         </span>
-        <span>SIGNAL INTERCEPTÉ · N° 0021</span>
+        <span>MUSÉE NATIONAL · BASILISK</span>
       </header>
 
       {/* Title block */}
@@ -20,13 +22,12 @@ export function IndexScreen({ onDiscover }: { onDiscover: () => void }) {
           className="fade-up text-[56px] font-semibold uppercase leading-[1.05] tracking-[-0.01em]"
           style={{ animationDelay: '0.8s' }}
         >
-          Bienvenue dans la géopolitique
+          Bienvenu au musée National immersif
           <br />
           du <span className="text-coral [text-shadow:0_0_40px_rgba(255,107,107,0.5)]">21e siècle</span>
         </h1>
         <p className="fade-up mt-6 max-w-[520px] text-[16px] leading-relaxed text-white/55" style={{ animationDelay: '1.1s' }}>
-          Vingt-cinq années de crises, de ruptures et de basculements. Archivées par George Simmons Basilisk avant
-          leur effacement.
+          Cette expérience interactive vous est proposée par GSB
         </p>
         <button
           onClick={onDiscover}

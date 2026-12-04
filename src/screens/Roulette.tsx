@@ -1,43 +1,6 @@
 import { useRef, useState } from 'react'
 import { CoinIcon } from '../components/CoinIcon'
-
-type Segment = { label: string; mult: number; jackpot?: boolean; quip: string }
-
-const SEGMENTS: Segment[] = [
-  { label: 'Krach boursier', mult: 0, quip: 'Vos économies se sont évaporées en 4 minutes.' },
-  { label: 'Pandémie', mult: 2, quip: 'Vous aviez misé sur les masques. Le malheur des uns…' },
-  { label: 'Censure totale', mult: 0, quip: 'Ce résultat n’a jamais existé.' },
-  { label: 'Crise énergétique', mult: 3, quip: 'Le baril flambe. Vos actions aussi.' },
-  { label: 'Faillite', mult: 0, quip: 'Votre banque a fermé ses portes. Aucun renflouement prévu.' },
-  { label: 'Guerre civile', mult: 2, quip: 'Les marchands d’armes vous saluent.' },
-  { label: 'Famine', mult: 0, quip: 'Les greniers sont vides. Vos pièces aussi.' },
-  { label: 'JACKPOT +10 000 PIÈCES', mult: 0, jackpot: true, quip: 'Le système vous sourit. Pour l’instant.' },
-  { label: 'Surveillance de masse', mult: 1, quip: 'Mise rendue. Nous savons où vous habitez.' },
-  { label: 'Exode climatique', mult: 0, quip: 'Votre mise est partie vers le nord.' },
-  { label: 'Coup d’État', mult: 1.5, quip: 'Le nouveau régime récompense les loyaux.' },
-  { label: 'Effondrement', mult: 0, quip: 'Il n’y a plus rien à parier.' },
-]
-
-const N = SEGMENTS.length
-const STEP = 360 / N
-const R = 560
-const CX = 720
-const CY = 960
-
-const pt = (deg: number, r: number) => {
-  const a = (deg * Math.PI) / 180
-  return [CX + r * Math.sin(a), CY - r * Math.cos(a)]
-}
-
-function segPath(i: number) {
-  const a0 = i * STEP - STEP / 2
-  const a1 = a0 + STEP
-  const [x0, y0] = pt(a0, R)
-  const [x1, y1] = pt(a1, R)
-  return `M${CX},${CY} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`
-}
-
-const STAKES = [100, 250, 500]
+import { SEGMENTS, pt, segPath,STAKES, N, STEP, R, CX, CY, Segment } from '@/data'
 
 type Props = { coins: number; setCoins: (fn: (c: number) => number) => void; onClose: () => void }
 

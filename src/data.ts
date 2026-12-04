@@ -165,3 +165,77 @@ export const CONNEXIONS: User[] =
 
 
 export const YEARS = Object.keys(EVENTS).map(Number).sort((a, b) => a - b)
+
+export type Segment = { label: string; mult: number; jackpot?: boolean; quip: string }
+
+export const SEGMENTS: Segment[] = [
+  { label: 'Krach boursier', mult: 0, quip: 'Vos économies se sont évaporées en 4 minutes.' },
+  { label: 'Pandémie', mult: 2, quip: 'Vous aviez misé sur les masques. Le malheur des uns…' },
+  { label: 'Censure totale', mult: 0, quip: 'Ce résultat n’a jamais existé.' },
+  { label: 'Crise énergétique', mult: 3, quip: 'Le baril flambe. Vos actions aussi.' },
+  { label: 'Faillite', mult: 0, quip: 'Votre banque a fermé ses portes. Aucun renflouement prévu.' },
+  { label: 'Guerre civile', mult: 2, quip: 'Les marchands d’armes vous saluent.' },
+  { label: 'Famine', mult: 0, quip: 'Les greniers sont vides. Vos pièces aussi.' },
+  { label: 'JACKPOT +10 000 PIÈCES', mult: 0, jackpot: true, quip: 'Le système vous sourit. Pour l’instant.' },
+  { label: 'Surveillance de masse', mult: 1, quip: 'Mise rendue. Nous savons où vous habitez.' },
+  { label: 'Exode climatique', mult: 0, quip: 'Votre mise est partie vers le nord.' },
+  { label: 'Coup d’État', mult: 1.5, quip: 'Le nouveau régime récompense les loyaux.' },
+  { label: 'Effondrement', mult: 0, quip: 'Il n’y a plus rien à parier.' },
+]
+
+export const N = SEGMENTS.length
+export const STEP = 360 / N
+export const R = 560
+export const CX = 720
+export const CY = 960
+
+export const pt = (deg: number, r: number) => {
+  const a = (deg * Math.PI) / 180
+  return [CX + r * Math.sin(a), CY - r * Math.cos(a)]
+}
+
+export function segPath(i: number) {
+  const a0 = i * STEP - STEP / 2
+  const a1 = a0 + STEP
+  const [x0, y0] = pt(a0, R)
+  const [x1, y1] = pt(a1, R)
+  return `M${CX},${CY} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`
+}
+
+export const STAKES = [100, 250, 500]
+
+export type Page = { id: string; cat: string; title: string; year: number; date: string; place: string; body: string; source: string }
+
+export const EXTRA: Omit<Page, 'id'>[] = [
+  { cat: 'Santé', title: 'Rapport interne n°47 — stocks de masques détruits', year: 2019, date: '03/11/2019', place: 'Paris', source: 'Note confidentielle', body: 'Le rapport recommandait la reconstitution des stocks stratégiques. Il fut classé sans suite.' },
+  { cat: 'Technologie', title: 'Liste des mots-clés surveillés (version intégrale)', year: 2012, date: '17/08/2012', place: 'Fort Meade', source: 'Fuite anonyme', body: '4 812 termes. Le mot « météo » y figure trois fois.' },
+  { cat: 'Technologie', title: 'Algorithme de recommandation — paramètres d’indignation', year: 2018, date: '09/02/2018', place: 'Menlo Park', source: 'Ancien employé', body: 'Le paramètre « outrage_weight » a été multiplié par cinq en 2017. Le temps passé sur la plateforme a augmenté de 21 %.' },
+  { cat: 'Économie', title: 'Procès-verbal de la réunion du 14 septembre 2008', year: 2008, date: '14/09/2008', place: 'New York', source: 'Archive bancaire', body: 'Décision prise de « laisser un exemple ». Le nom de la banque sacrifiée est caviardé.' },
+  { cat: 'Économie', title: 'Paradis fiscaux : cartographie complète', year: 2016, date: '03/04/2016', place: 'Panama', source: 'Consortium de journalistes', body: '214 000 sociétés écrans. 140 responsables politiques. 0 condamnation significative à ce jour.' },
+  { cat: 'Politique', title: 'Sondages non publiés — élection 2016', year: 2016, date: '01/11/2016', place: 'Washington', source: 'Institut privé', body: 'Les courbes internes montraient le renversement trois semaines avant le scrutin.' },
+  { cat: 'Environnement', title: 'Étude climatique de 1982 enterrée par l’industrie', year: 2015, date: '16/09/2015', place: 'Houston', source: 'Archives d’entreprise', body: 'Les projections de 1982 annonçaient avec précision le réchauffement observé en 2020.' },
+  { cat: 'Sécurité', title: 'Programme de reconnaissance faciale — phase pilote', year: 2020, date: '18/01/2020', place: 'Inconnu', source: 'Fuite anonyme', body: '3 milliards de visages aspirés depuis les réseaux sociaux, sans consentement.' },
+  { cat: 'Sécurité', title: 'Ventes d’armes non déclarées', year: 2006, date: '22/06/2006', place: 'Genève', source: 'Douanes', body: 'Les cargaisons étaient déclarées « matériel agricole ».' },
+]
+
+export const PAGES: Page[] = [
+  ...Object.entries(EVENTS).flatMap(([y, evs]) =>
+    evs.map((e) => ({
+      id: e.id,
+      cat: e.category,
+      title: `Ce qu'on ne vous a pas dit : ${e.title}`,
+      year: Number(y),
+      date: e.date,
+      place: `${e.place}, ${e.country}`,
+      source: 'Archive Basilisk',
+      body: `${e.summary} Version officielle : « ${e.impact} » Les documents complets ont été retirés des serveurs publics.`,
+    })),
+  ),
+  ...EXTRA.map((p, i) => ({ ...p, id: `x${i}` })),
+]
+
+export const YEARSN = Array.from({ length: 102 }, (_, i) => 1945 + i)
+
+export const btn =
+  'bg-[#d4d0c8] px-2 py-[1px] text-[13px] text-black border-2 border-t-white border-l-white border-b-[#404040] border-r-[#404040] active:border-t-[#404040] active:border-l-[#404040] active:border-b-white active:border-r-white'
+export const inset = 'border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-white text-[13px] text-black'

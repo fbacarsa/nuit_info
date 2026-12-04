@@ -1,41 +1,7 @@
 import { useMemo, useState } from 'react'
-import { CATEGORIES, EVENTS } from '../data'
+import { CATEGORIES, Page, PAGES, YEARSN, btn, inset  } from '../data'
 
-type Page = { id: string; cat: string; title: string; year: number; date: string; place: string; body: string; source: string }
 
-const EXTRA: Omit<Page, 'id'>[] = [
-  { cat: 'Santé', title: 'Rapport interne n°47 — stocks de masques détruits', year: 2019, date: '03/11/2019', place: 'Paris', source: 'Note confidentielle', body: 'Le rapport recommandait la reconstitution des stocks stratégiques. Il fut classé sans suite.' },
-  { cat: 'Technologie', title: 'Liste des mots-clés surveillés (version intégrale)', year: 2012, date: '17/08/2012', place: 'Fort Meade', source: 'Fuite anonyme', body: '4 812 termes. Le mot « météo » y figure trois fois.' },
-  { cat: 'Technologie', title: 'Algorithme de recommandation — paramètres d’indignation', year: 2018, date: '09/02/2018', place: 'Menlo Park', source: 'Ancien employé', body: 'Le paramètre « outrage_weight » a été multiplié par cinq en 2017. Le temps passé sur la plateforme a augmenté de 21 %.' },
-  { cat: 'Économie', title: 'Procès-verbal de la réunion du 14 septembre 2008', year: 2008, date: '14/09/2008', place: 'New York', source: 'Archive bancaire', body: 'Décision prise de « laisser un exemple ». Le nom de la banque sacrifiée est caviardé.' },
-  { cat: 'Économie', title: 'Paradis fiscaux : cartographie complète', year: 2016, date: '03/04/2016', place: 'Panama', source: 'Consortium de journalistes', body: '214 000 sociétés écrans. 140 responsables politiques. 0 condamnation significative à ce jour.' },
-  { cat: 'Politique', title: 'Sondages non publiés — élection 2016', year: 2016, date: '01/11/2016', place: 'Washington', source: 'Institut privé', body: 'Les courbes internes montraient le renversement trois semaines avant le scrutin.' },
-  { cat: 'Environnement', title: 'Étude climatique de 1982 enterrée par l’industrie', year: 2015, date: '16/09/2015', place: 'Houston', source: 'Archives d’entreprise', body: 'Les projections de 1982 annonçaient avec précision le réchauffement observé en 2020.' },
-  { cat: 'Sécurité', title: 'Programme de reconnaissance faciale — phase pilote', year: 2020, date: '18/01/2020', place: 'Inconnu', source: 'Fuite anonyme', body: '3 milliards de visages aspirés depuis les réseaux sociaux, sans consentement.' },
-  { cat: 'Sécurité', title: 'Ventes d’armes non déclarées', year: 2006, date: '22/06/2006', place: 'Genève', source: 'Douanes', body: 'Les cargaisons étaient déclarées « matériel agricole ».' },
-]
-
-const PAGES: Page[] = [
-  ...Object.entries(EVENTS).flatMap(([y, evs]) =>
-    evs.map((e) => ({
-      id: e.id,
-      cat: e.category,
-      title: `Ce qu'on ne vous a pas dit : ${e.title}`,
-      year: Number(y),
-      date: e.date,
-      place: `${e.place}, ${e.country}`,
-      source: 'Archive Basilisk',
-      body: `${e.summary} Version officielle : « ${e.impact} » Les documents complets ont été retirés des serveurs publics.`,
-    })),
-  ),
-  ...EXTRA.map((p, i) => ({ ...p, id: `x${i}` })),
-]
-
-const YEARS = Array.from({ length: 102 }, (_, i) => 1945 + i)
-
-const btn =
-  'bg-[#d4d0c8] px-2 py-[1px] text-[13px] text-black border-2 border-t-white border-l-white border-b-[#404040] border-r-[#404040] active:border-t-[#404040] active:border-l-[#404040] active:border-b-white active:border-r-white'
-const inset = 'border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-white text-[13px] text-black'
 
 export function TruthScreen({ onLogout }: { onLogout: () => void }) {
   const [query, setQuery] = useState('')
@@ -86,11 +52,11 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
                 <div className="mt-3 text-[12px]">Période demandée :</div>
                 <div className="mt-1 flex items-center gap-1">
                   <select value={from} onChange={(e) => setFrom(+e.target.value)} className={`${inset} px-1`}>
-                    {YEARS.map((y) => <option key={y}>{y}</option>)}
+                    {YEARSN.map((y) => <option key={y}>{y}</option>)}
                   </select>
                   <span>à</span>
                   <select value={to} onChange={(e) => setTo(+e.target.value)} className={`${inset} px-1`}>
-                    {YEARS.map((y) => <option key={y}>{y}</option>)}
+                    {YEARSN.map((y) => <option key={y}>{y}</option>)}
                   </select>
                   <button className={btn} onClick={() => { setRange([Math.min(from, to), Math.max(from, to)]); setPage(null) }}>OK</button>
                 </div>

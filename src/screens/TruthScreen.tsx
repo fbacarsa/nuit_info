@@ -247,7 +247,7 @@ export function TruthScreen({ onLogout }: { onLogout: () => void }) {
               <button type="button" onClick={() => openUnavailablePage(l)} className="text-[#0000EE] underline">{l}</button>
             </span>
           ))}
-          <div className="mt-1 text-[11px]">Copyright © 2001 La vérité. Tous droits réservés. Vous êtes le visiteur n° 000 042 069.</div>
+          <div className="mt-1 text-[11px]"></div>
           <button onClick={onLogout} className="mt-4 border-2 border-black bg-[#1a1a1a] px-5 py-1.5 text-[14px] text-white hover:bg-black">
             Se déconnecter et oublier
           </button>
